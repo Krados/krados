@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1020">
+  <meta name="description" content="Krados is a Senior Backend Engineer based in New Taipei City, Taiwan, focused on Go, distributed systems, and performance engineering.">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Krados | Senior Backend Engineer">
+  <meta property="og:description" content="Go, distributed systems, and performance engineering. Explore my projects and professional experience.">
+  <title>Krados | Senior Backend Engineer</title>
+  <link rel="icon" type="image/png" sizes="32x32"
+    href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAKKSURBVFhHY2AYbMA+sj7CJrRin21Y1WuHqPr/1MIg82xCKo7bR9VnoNsJBvbx9QIgBQauqR/ldN3/iyqa/+eX1KUaBpknq+3yX9ch/qtNaMV1+/B6BRQHgCxX0PfE0EgLLKVh/98mpOKhfXw9B8TyiOpcXce4T+gKaYnVzEO+W4dWTIL7HhQ86IpoicWVrf7bhlY+BTvALqLmm5CsEYYiGNb0C/vv3FQHxyA+uhoY1gmJQlELwmruARjqQBiUOMEOADHQJZExyJDy1+fhGMRHVwPCIIcVPz2FojZ227L/wvLYPUdVByhYuf0vvHcURV3KkQ3/RdVw5yaqOUBS1+Z/1sXdKGpAfBljRwyzkDFVHAAKXpBPkeVBIaHk4INhDjqmigOiNixCkQOlAXyJFBlT7ADfab0o4iBsnJiCoR8XpsgBDtWVGJbblJZg6MWHyXYAepyDsFd/B4Y+QphsB6BjUF5H10MMppoDQAkPV2mHD1PNASAMyvf4Ch1smCIHoBc8IBwwZxKGXnyYbAeEr5oDLoAS9q7BcIRZRhaGflyYbAfAygFQUYte/oPSA6heQDcDG6bYASCsH5WAEQqgkMFVAyJjqjgAhEFlALojiCkXqOYAXOkB1DhBNwsZU80BIIwtPeRePwCuqtHVwjBVHQDC2NIDvlIS7gC7iNrfgtIGGApgmJQ2ISgbIqsFYVy5Au4AUEcB1FZHV0BLLCJv+t8uvPojxAHhlf1qZiG/0RXREoM6QTYh5VvBDgD1UGzCKp9TuzuGC4Oi2yq47D1K98w+qt7AOqT8lbKJ/y98fQRKMMhiUL/TKrDkrVVIhR/ccrgjQB3U4PIloI4KKIFQG4MSO6jnbR9ZrwGzEwCDa4hTqcu41QAAAABJRU5ErkJggg==">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0a1020;
+      --surface: #0f192d;
+      --surface-high: #14223a;
+      --ink: #f2f6ff;
+      --muted: #a9b8d0;
+      --line: #2a3954;
+      --accent: #88b8ff;
+      --mint: #77ebcf;
+      --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+      --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 1rem/1.65 var(--sans);
+    }
+    h1, h2, h3, p, figure, dl, dd { margin: 0; }
+    h1, h2, h3 { line-height: 1.1; text-wrap: balance; }
+    a { color: inherit; }
+    a:focus-visible, summary:focus-visible, main:focus-visible {
+      outline: 2px solid var(--mint);
+      outline-offset: 4px;
+    }
+    section[id] { scroll-margin-top: 6rem; }
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+      a, summary { transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease; }
+    }
+
+    .wrap { width: min(70rem, calc(100% - 4rem)); margin-inline: auto; }
+    .skip {
+      position: fixed;
+      z-index: 3;
+      top: .75rem;
+      left: .75rem;
+      padding: .65rem 1rem;
+      background: var(--mint);
+      color: var(--bg);
+      transform: translateY(-180%);
+    }
+    .skip:focus { transform: none; }
+    .site-header {
+      position: sticky;
+      z-index: 2;
+      top: 0;
+      border-bottom: 1px solid var(--line);
+      background: #0a1020f5;
+    }
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      min-height: 4.4rem;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: .7rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 2.2rem;
+      aspect-ratio: 1;
+      border: 1px solid #405a7f;
+      border-radius: .45rem;
+      background: var(--surface);
+      color: var(--mint);
+      font: 700 .78rem/1 var(--mono);
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: clamp(.65rem, 3vw, 1.8rem);
+    }
+    nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+      color: var(--muted);
+      font-size: .89rem;
+      text-decoration: none;
+    }
+    nav a:hover, .brand:hover { color: var(--mint); }
+
+    .hero {
+      border-bottom: 1px solid var(--line);
+      background: radial-gradient(ellipse at 78% 24%, #172c4d 0, transparent 54%);
+    }
+    .hero-content {
+      padding-block: clamp(3.75rem, 8vw, 6.5rem);
+      text-align: center;
+    }
+    .location, .project-type, .work-date, .benchmark-label, .benchmark-note {
+      font: .78rem/1.5 var(--mono);
+      letter-spacing: .03em;
+    }
+    .location {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .7rem;
+      color: var(--mint);
+      margin-bottom: 1.25rem;
+    }
+    .location::before { content: ""; width: 1.65rem; height: 1px; background: currentColor; }
+    h1 {
+      font-size: clamp(3.25rem, 7.2vw, 6.7rem);
+      font-weight: 770;
+      letter-spacing: -.075em;
+      line-height: .98;
+      text-wrap: wrap;
+    }
+    .hero-role {
+      margin-top: 1.15rem;
+      color: var(--accent);
+      font-size: clamp(1.15rem, 2.35vw, 1.65rem);
+      font-weight: 650;
+      letter-spacing: -.025em;
+    }
+    .hero-bio { max-width: 32rem; margin: .8rem auto 0; color: var(--muted); font-size: 1.06rem; }
+    .actions, .project-links { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1.25rem; }
+    .actions { margin-top: 1.65rem; }
+    .hero-content .actions { justify-content: center; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .58rem;
+      min-height: 2.75rem;
+      padding: .55rem .95rem;
+      border: 1px solid var(--line);
+      border-radius: .45rem;
+      font-size: .9rem;
+      font-weight: 650;
+      text-decoration: none;
+    }
+    .button:hover { background: var(--surface-high); border-color: var(--accent); }
+    .button-primary { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+    .button-primary:hover { background: var(--mint); border-color: var(--mint); }
+
+    .benchmark {
+      padding: clamp(1.2rem, 3.6vw, 2rem);
+      border: 1px solid #3e587e;
+      border-radius: .75rem;
+      background: linear-gradient(145deg, #142540, #0d172a 75%);
+      box-shadow: 0 1.25rem 3.25rem #02061145;
+      font-variant-numeric: tabular-nums;
+    }
+    .benchmark figcaption {
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+      padding-bottom: 1.15rem;
+      border-bottom: 1px solid #304666;
+      color: var(--accent);
+      font: 600 .84rem/1.5 var(--mono);
+    }
+    .benchmark figcaption::before {
+      content: "";
+      width: .53rem;
+      height: .53rem;
+      flex: 0 0 .53rem;
+      border-radius: 50%;
+      background: var(--mint);
+    }
+    .benchmark-title { padding-top: 1.15rem; color: var(--ink); font-weight: 650; }
+    .benchmark-row { margin-top: .95rem; }
+    .benchmark-label { display: flex; justify-content: space-between; gap: 1rem; color: var(--muted); }
+    .benchmark-label strong { color: var(--ink); }
+    .benchmark-row:last-of-type strong { color: var(--mint); }
+    .benchmark-track { height: .48rem; margin-top: .45rem; overflow: hidden; border-radius: 1rem; background: #273752; }
+    .benchmark-bar { display: block; height: 100%; border-radius: inherit; background: var(--accent); }
+    .benchmark-row:last-of-type .benchmark-bar { width: calc(2 / 75 * 100%); background: var(--mint); }
+    .benchmark-note { margin-top: 1.2rem; padding-top: .95rem; border-top: 1px solid #304666; color: var(--muted); }
+
+    .section { padding-block: clamp(3.5rem, 7vw, 6rem); }
+    .section + .section { border-top: 1px solid var(--line); }
+    .section-title { font-size: clamp(1.95rem, 4.1vw, 3.2rem); letter-spacing: -.052em; }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: .75rem 1.25rem;
+      margin-bottom: 1.75rem;
+    }
+    .text-link {
+      display: inline-flex;
+      gap: .42rem;
+      align-items: center;
+      min-height: 2rem;
+      color: var(--accent);
+      font-size: .91rem;
+      font-weight: 650;
+      text-decoration-color: transparent;
+      text-underline-offset: .22em;
+    }
+    .text-link:hover { color: var(--mint); text-decoration-color: currentColor; }
+    .project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; }
+    .project, .project-main {
+      display: flex;
+      flex-direction: column;
+      gap: .75rem;
+    }
+    .project {
+      padding: clamp(1.15rem, 3vw, 1.65rem);
+      border: 1px solid var(--line);
+      border-radius: .6rem;
+      background: var(--surface);
+    }
+    .project-featured {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      align-items: center;
+      gap: 1.5rem clamp(1.5rem, 5vw, 3rem);
+      border-color: #405b82;
+      background: linear-gradient(112deg, #152744, var(--surface));
+    }
+    .project-type { color: var(--mint); }
+    .project h3 { font-size: clamp(1.3rem, 2.8vw, 1.68rem); letter-spacing: -.035em; }
+    .project-description { color: var(--muted); }
+    .project-links { margin-top: auto; }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem;
+      list-style: none;
+      padding: 0;
+      margin: .3rem 0;
+    }
+    .tags li {
+      padding: .2rem .48rem;
+      border: 1px solid #344562;
+      border-radius: .26rem;
+      color: #c5d5ed;
+      background: #0b1425;
+      font: .74rem/1.45 var(--mono);
+    }
+
+    .experience { border-top: 1px solid var(--line); }
+    .work-item {
+      --date-column: clamp(11rem, 26vw, 17rem);
+      border-bottom: 1px solid var(--line);
+    }
+    .work-item summary {
+      display: grid;
+      grid-template-columns: var(--date-column) minmax(0, 1fr) 1.5rem;
+      align-items: center;
+      gap: .8rem 1rem;
+      min-height: 5rem;
+      padding: 1rem .25rem;
+      cursor: pointer;
+      list-style: none;
+    }
+    .work-item summary::-webkit-details-marker { display: none; }
+    .work-item summary:hover { background: var(--surface); }
+    .work-date { color: var(--muted); }
+    .work-company, .work-role { display: block; }
+    .work-company { font-size: 1.09rem; font-weight: 670; }
+    .work-role { color: var(--accent); font-size: .88rem; }
+    .work-toggle { display: grid; place-items: center; color: var(--accent); font: 1.2rem/1 var(--mono); }
+    .work-toggle::after { content: "+"; }
+    .work-item[open] .work-toggle::after { content: "−"; }
+    .work-description {
+      margin: 0 2.25rem 1rem calc(var(--date-column) + 1.25rem);
+      padding-left: 1.1rem;
+      color: var(--muted);
+    }
+    .work-description li + li { margin-top: .3rem; }
+    .work-description li::marker { color: var(--mint); }
+
+    .about-copy { max-width: 72ch; color: var(--muted); }
+    .about-copy p + p { margin-top: 1rem; }
+    .toolkit { margin-top: 2.25rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+    .toolkit h3 { font-size: 1.3rem; letter-spacing: -.025em; }
+    .skill-grid { display: grid; grid-template-columns: .64fr 1fr 1.27fr; gap: 1rem 1.5rem; margin-top: .85rem; }
+    .skill-grid dt { color: var(--accent); font: .83rem/1.55 var(--mono); }
+    .skill-grid dd { margin-top: .3rem; color: var(--muted); font-size: .95rem; }
+
+    .contact {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem 2rem;
+      padding: clamp(1.4rem, 5vw, 2.7rem);
+      border: 1px solid #405b82;
+      border-radius: .7rem;
+      background: linear-gradient(115deg, #162a47, var(--surface));
+    }
+    .contact p { color: var(--muted); margin-top: .7rem; }
+    .contact .actions { margin-top: 0; }
+    .site-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .87rem; }
+    .footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 1.25rem; padding-block: 1rem; }
+
+    @media (max-width: 54rem) {
+      .wrap { width: calc(100% - 3rem); }
+      .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .project-grid > :last-child { grid-column: 1 / -1; }
+      .project-featured { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 42rem) {
+      .wrap { width: calc(100% - 2.25rem); }
+      .header-row { min-height: 3.75rem; }
+      .brand-name { display: none; }
+      .project-grid, .skill-grid { grid-template-columns: 1fr; }
+      .contact { align-items: flex-start; flex-direction: column; }
+      .work-item summary { grid-template-columns: minmax(0, 1fr) 1.5rem; gap: .26rem .65rem; }
+      .work-toggle { grid-column: 2; grid-row: 1 / span 2; }
+      .work-description { margin-inline: .25rem 1rem; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="#top" aria-label="Krados, back to top">
+        <span class="brand-mark" aria-hidden="true">K</span>
+        <span class="brand-name">Krados</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="name">
+      <div class="wrap hero-content">
+        <p class="location">New Taipei City, Taiwan</p>
+        <h1 id="name">Krados</h1>
+        <p class="hero-role">Senior Backend Engineer</p>
+        <p class="hero-bio">I build backend services with Go, with a focus on distributed systems, event-driven architecture, and performance under load.</p>
+        <div class="actions">
+          <a class="button button-primary" href="#projects">Explore my projects <span aria-hidden="true">↓</span></a>
+          <a class="button" href="https://github.com/Krados" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="projects" aria-labelledby="projects-title">
+      <div class="section-header">
+        <h2 class="section-title" id="projects-title">Selected projects</h2>
+        <a class="text-link" href="https://github.com/Krados?tab=repositories" target="_blank" rel="noopener">All GitHub repositories <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="project-grid">
+        <article class="project project-featured">
+          <div class="project-main">
+            <p class="project-type">Performance engineering</p>
+            <h3>One Billion Row Challenge</h3>
+            <p class="project-description">Built a Go program that computes the minimum, average, and maximum temperature for each weather station. Used pprof to find bottlenecks and improved parsing, parallel aggregation, and buffer reuse across eight versions.</p>
+            <ul class="tags" aria-label="Technologies">
+              <li>Go</li><li>pprof</li><li>Concurrency</li>
+            </ul>
+            <div class="project-links">
+              <a class="text-link" href="https://github.com/Krados/go-1brc" target="_blank" rel="noopener">1BRC source <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="https://medium.com/@lll85216070/go-%E5%AF%A6%E4%BD%9C-1brc-one-billion-row-challenge-%E5%9F%B7%E8%A1%8C%E6%99%82%E9%96%93%E5%BE%9E-v1-%E7%9A%84-75-%E7%A7%92%E5%A4%A7%E5%B9%85%E6%8F%90%E5%8D%87%E5%88%B0-v8-%E7%9A%84-2-%E7%A7%92-62eec18e51b7" target="_blank" rel="noopener">1BRC write-up (Chinese) <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <figure class="benchmark" aria-labelledby="benchmark-caption">
+            <figcaption id="benchmark-caption">go-1brc / Runtime benchmark</figcaption>
+            <p class="benchmark-title">Aggregating one billion weather records</p>
+            <div class="benchmark-row">
+              <p class="benchmark-label"><span>v1 · Baseline</span> <strong>75 s</strong></p>
+              <div class="benchmark-track" aria-hidden="true"><span class="benchmark-bar"></span></div>
+            </div>
+            <div class="benchmark-row">
+              <p class="benchmark-label"><span>v8 · Optimized</span> <strong>≈ 2 s</strong></p>
+              <div class="benchmark-track" aria-hidden="true"><span class="benchmark-bar"></span></div>
+            </div>
+            <p class="benchmark-note">Measured on an AMD Ryzen 9 9950X3D</p>
+          </figure>
+        </article>
+
+        <article class="project">
+          <p class="project-type">Edge computing</p>
+          <h3>LRUS</h3>
+          <p class="project-description">Designed and deployed a serverless URL shortener that handles requests on Cloudflare’s global edge network.</p>
+          <ul class="tags" aria-label="Technologies"><li>Cloudflare Workers</li></ul>
+          <div class="project-links">
+            <a class="text-link" href="https://lrus.cc/" target="_blank" rel="noopener">Open LRUS <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="project">
+          <p class="project-type">Object storage</p>
+          <h3>Filesv</h3>
+          <p class="project-description">Built a file-sharing service with CDN caching for public files and one-hour, file-specific tokens for private files. Added retryable multipart uploads for files over 32 MiB and handled lost responses after successful writes.</p>
+          <ul class="tags" aria-label="Technologies">
+            <li>JavaScript</li><li>Cloudflare Workers</li><li>R2</li><li>D1</li><li>Durable Objects</li>
+          </ul>
+          <div class="project-links">
+            <a class="text-link" href="https://filesv.kradoszhong.com/" target="_blank" rel="noopener">Open Filesv <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="project">
+          <p class="project-type">Data structures</p>
+          <h3>Matching Engine</h3>
+          <p class="project-description">Implemented a Go order book with B-tree price levels, FIFO matching, and indexed cancellations. It supports limit and market orders, including ROD, IOC, and FOK. Wrote 49 unit tests and a CLI example that replays one million orders.</p>
+          <ul class="tags" aria-label="Technologies"><li>Go</li><li>B-tree</li><li>Order book</li></ul>
+          <div class="project-links">
+            <a class="text-link" href="https://github.com/Krados/matching-engine" target="_blank" rel="noopener">Engine source <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="https://medium.com/@lll85216070/%E5%8F%88%E5%8F%8C%E5%8F%92%E7%88%86%E5%80%89%E5%95%A6-%E4%BD%BF%E7%94%A8-go-%E5%AF%A6%E4%BD%9C%E4%B8%80%E5%80%8B%E6%92%AE%E5%90%88%E5%BC%95%E6%93%8E-ca277ca9354d" target="_blank" rel="noopener">Engine write-up (Chinese) <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap section" id="experience" aria-labelledby="experience-title">
+      <div class="section-header">
+        <h2 class="section-title" id="experience-title">Work experience</h2>
+      </div>
+      <div class="experience">
+        <details class="work-item" open>
+          <summary>
+            <span class="work-date"><time datetime="2024-10">Oct 2024</time> – <time datetime="2026-06">Jun 2026</time></span>
+            <span><span class="work-company">Titan Creative</span><span class="work-role">Senior Backend Engineer · Taipei</span></span>
+            <span class="work-toggle" aria-hidden="true"></span>
+          </summary>
+          <ul class="work-description">
+            <li>Used distributed locks to make reward claims idempotent under concurrent requests.</li>
+            <li>Added caching to reduce database load and improve response times.</li>
+            <li>Decoupled services with message queues so they could scale independently, and implemented graceful shutdown for consumers to prevent message loss during deployments.</li>
+          </ul>
+        </details>
+        <details class="work-item">
+          <summary>
+            <span class="work-date"><time datetime="2023-03">Mar 2023</time> – <time datetime="2023-12">Dec 2023</time></span>
+            <span><span class="work-company">Bomding Technology</span><span class="work-role">Senior Backend Engineer · Taipei</span></span>
+            <span class="work-toggle" aria-hidden="true"></span>
+          </summary>
+          <ul class="work-description">
+            <li>Designed and deployed a distributed Stable Diffusion image generation service with load balancing and autoscaling.</li>
+            <li>Integrated OAuth 2.0 sign-in with Steam, Google, and Apple, and added Steam in-app purchase and receipt validation.</li>
+            <li>Built a redemption code system with usage tracking and fraud controls.</li>
+          </ul>
+        </details>
+        <details class="work-item">
+          <summary>
+            <span class="work-date"><time datetime="2022-01">Jan 2022</time> – <time datetime="2022-04">Apr 2022</time></span>
+            <span><span class="work-company">Wiseville Technology</span><span class="work-role">Senior Backend Engineer · Taipei</span></span>
+            <span class="work-toggle" aria-hidden="true"></span>
+          </summary>
+          <ul class="work-description">
+            <li>Analyzed query patterns and added indexes to reduce database query times.</li>
+            <li>Implemented graceful shutdown for API servers and centralized container image management in Harbor.</li>
+          </ul>
+        </details>
+        <details class="work-item">
+          <summary>
+            <span class="work-date"><time datetime="2020-11">Nov 2020</time> – <time datetime="2021-11">Nov 2021</time></span>
+            <span><span class="work-company">Yatai Manyu Technology</span><span class="work-role">Senior Backend Engineer · Taipei</span></span>
+            <span class="work-toggle" aria-hidden="true"></span>
+          </summary>
+          <ul class="work-description">
+            <li>Built a unified API for exchange platform integrations with Ethereum, Bitcoin, EOS, and Polkadot.</li>
+            <li>Refactored a legacy payment system with dependency injection so it could be unit tested without its production infrastructure.</li>
+          </ul>
+        </details>
+        <details class="work-item">
+          <summary>
+            <span class="work-date"><time datetime="2019-09">Sep 2019</time> – <time datetime="2020-06">Jun 2020</time></span>
+            <span><span class="work-company">Paradise Soft</span><span class="work-role">Backend Engineer · Taipei</span></span>
+            <span class="work-toggle" aria-hidden="true"></span>
+          </summary>
+          <ul class="work-description">
+            <li>Built a novel content scraper with retries and redesigned it around Kafka so consumers could scale horizontally.</li>
+            <li>Built REST APIs for content management and search, and integrated mobile sign-in with Google, Apple, and LINE.</li>
+          </ul>
+        </details>
+        <details class="work-item">
+          <summary>
+            <span class="work-date"><time datetime="2017-11">Nov 2017</time> – <time datetime="2019-07">Jul 2019</time></span>
+            <span><span class="work-company">King Rex Hi Media</span><span class="work-role">Backend Engineer · New Taipei City</span></span>
+            <span class="work-toggle" aria-hidden="true"></span>
+          </summary>
+          <ul class="work-description">
+            <li>Integrated Google, Apple, and LINE sign-in for mobile platforms.</li>
+            <li>Deployed ERC-20 contracts and built integrations that converted external tokens into in-game currency at configurable rates.</li>
+          </ul>
+        </details>
+        <details class="work-item">
+          <summary>
+            <span class="work-date"><time datetime="2015-07">Jul 2015</time> – <time datetime="2017-04">Apr 2017</time></span>
+            <span><span class="work-company">Long Fu Hong</span><span class="work-role">Software Engineer · New Taipei City</span></span>
+            <span class="work-toggle" aria-hidden="true"></span>
+          </summary>
+          <ul class="work-description">
+            <li>Rebuilt the corporate website in WordPress and maintained the internal ERP system.</li>
+            <li>Added barcode scanning to order fulfillment to streamline warehouse operations.</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <section class="wrap section" id="about" aria-labelledby="about-title">
+      <div class="section-header">
+        <h2 class="section-title" id="about-title">About me</h2>
+      </div>
+      <div class="about-copy">
+        <p>I have 8–9 years of experience in software and backend development, including work on gaming, payments, blockchain integrations, and AI generation services. I’m interested in how data structures, concurrency, and system design affect real workloads.</p>
+        <p>I enjoy working with product and engineering teams to improve service reliability and performance while keeping operating costs in check. I value design discussions, code reviews, and sharing what I learn with teammates.</p>
+      </div>
+      <div class="toolkit">
+        <h3>Technical skills</h3>
+        <dl class="skill-grid">
+          <div><dt>Programming</dt><dd>Go, PHP, C#, JavaScript</dd></div>
+          <div><dt>Data &amp; messaging</dt><dd>MySQL, PostgreSQL, MongoDB, Redis, Kafka, RabbitMQ</dd></div>
+          <div><dt>Cloud &amp; infrastructure</dt><dd>Kubernetes, Harbor, Cloudflare Workers, AWS (EC2, Elastic Load Balancing, S3, CloudFront, ECS)</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="wrap section" id="contact" aria-labelledby="contact-title">
+      <div class="contact">
+        <div>
+          <h2 class="section-title" id="contact-title">Get in touch</h2>
+          <p>I’m open to full-time backend engineering roles in Taipei and New Taipei City, as well as remote opportunities.</p>
+        </div>
+        <div class="actions">
+          <a class="button button-primary" href="mailto:lll85216070@gmail.com">Email me <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p>Krados</p>
+      <a class="text-link" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>
