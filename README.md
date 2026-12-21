@@ -1,3 +1,3 @@
 # Krados | Senior Backend Engineer
 
-A one-page portfolio covering my work in Go, distributed systems, and performance engineering. It includes selected projects, work experience, technical skills, and contact information.
+Senior Backend Engineer with 8–9 years of experience in software and backend development, specializing in Golang, distributed systems, event-driven architecture, high-concurrency processing, and performance optimization.
